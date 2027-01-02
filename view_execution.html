@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Secured Area</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E  %3Crect width='100' height='100' rx='20' fill='%231e293b'/%3E  %3Crect x='20' y='55' width='15' height='25' rx='4' fill='%233b82f6'/%3E  %3Crect x='42' y='35' width='15' height='45' rx='4' fill='%2360a5fa'/%3E  %3Crect x='65' y='15' width='15' height='65' rx='4' fill='%2393c5fd'/%3E%3C/svg%3E">
+</head>
+<body id="auth-body">
+    <div id="auth-styles"></div>
+    <div class="box" id="box" style="display: none;">
+        <h2>🔒 Secured Dashboard</h2>
+        <form id="unlock-form" autocomplete="on">
+            <input type="password" id="pwd" name="password" autocomplete="current-password" placeholder="Enter passphrase" autofocus>
+            <br>
+            <button id="btn" type="submit">Unlock</button>
+        </form>
+        <div id="error" class="error" style="color: #ef4444; margin-top: 15px; display: none; font-weight: bold; font-family: sans-serif;">Incorrect passphrase</div>
+    </div>
+    <script>
+        (function() {
+            var encrypted = "be6f80fbbcf63002b0faef658dfee75f:7624d99907cf9db618a1aa8af5e9b465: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";
+
+            // We inject the CSS strictly via JS so we can destroy it without a trace.
+            // Matches the dashboard's default "Midnight" preset (--bg:#0f172a,
+            // --surf-rgb:30,41,59, --acc-rgb:59,130,246) and .glass-card's
+            // translucent/blurred treatment (css/dashboard.css) so the unlock
+            // screen isn't jarring against the redesigned dashboard behind it.
+            // Hardcoded (no CSS variables available in this standalone template).
+            var styleString = "body { background: radial-gradient(circle at 15% 20%, rgba(59,130,246,.16), transparent 40%), radial-gradient(circle at 85% 75%, rgba(59,130,246,.10), transparent 45%), #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: sans-serif; } .box { background: rgba(30,41,59,.55); border: 1px solid rgba(59,130,246,.15); -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%); padding: 30px; border-radius: 12px; text-align: center; color: white; width: 100%; max-width: 350px; box-sizing: border-box; } input { padding: 14px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: white; margin-bottom: 15px; font-size: 18px; text-align: center; width: 100%; box-sizing: border-box; outline: none; transition: border-color .15s; } input:focus { border-color: #3b82f6; } button { background: #3b82f6; color: white; border: none; padding: 14px 20px; border-radius: 6px; font-size: 18px; cursor: pointer; font-weight: bold; width: 100%; box-sizing: border-box; transition: background .15s, transform .15s, box-shadow .15s; } button:hover { background: #2f6fe0; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,.25); }";
+
+            function applyAuthStyles() {
+                var styleDiv = document.getElementById('auth-styles');
+                if (styleDiv && styleDiv.innerHTML === '') {
+                    styleDiv.innerHTML = '<style id="auth-css">' + styleString + '</style>';
+                }
+            }
+
+            function removeAuthStyles() {
+                var cssNode = document.getElementById('auth-css');
+                if (cssNode) cssNode.remove();
+                document.body.removeAttribute('style');
+                document.documentElement.removeAttribute('style');
+            }
+
+            function hexToBytes(hex) {
+                var a = new Uint8Array(hex.length >> 1);
+                for (var i = 0; i < hex.length; i += 2) a[i >> 1] = parseInt(hex.slice(i, i + 2), 16);
+                return a;
+            }
+
+            function b64ToBytes(b64) {
+                var bin = atob(b64), a = new Uint8Array(bin.length);
+                for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+                return a;
+            }
+
+            /**
+             * @param {string} message - shown in red under the passphrase field
+             * @returns {void}
+             */
+            function showBox(message) {
+                applyAuthStyles();
+                document.getElementById('box').style.display = 'block';
+                var error = document.getElementById('error');
+                error.textContent = message;
+                error.style.display = 'block';
+            }
+
+            /**
+             * @param {string} pwd - passphrase entered by user or recalled from localStorage
+             * @returns {Promise<void>}
+             */
+            async function performUnlock(pwd) {
+                // Checked first: failing later would look like a wrong passphrase.
+                if (typeof DecompressionStream === 'undefined') {
+                    showBox('This browser is too old to open the dashboard. Please update it.');
+                    return;
+                }
+                try {
+                    var first = encrypted.indexOf(':');
+                    var second = encrypted.indexOf(':', first + 1);
+                    var salt = hexToBytes(encrypted.slice(0, first));
+                    var iv   = hexToBytes(encrypted.slice(first + 1, second));
+                    var ct   = b64ToBytes(encrypted.slice(second + 1));
+                    var keyMat = await crypto.subtle.importKey(
+                        'raw', new TextEncoder().encode(pwd), 'PBKDF2', false, ['deriveKey']
+                    );
+                    var key = await crypto.subtle.deriveKey(
+                        { name: 'PBKDF2', salt: salt, iterations: 600000, hash: 'SHA-256' },
+                        keyMat,
+                        { name: 'AES-CBC', length: 256 },
+                        false, ['decrypt']
+                    );
+                    var dec = await crypto.subtle.decrypt({ name: 'AES-CBC', iv: iv }, key, ct);
+                    var unzipped = new Blob([dec]).stream().pipeThrough(new DecompressionStream('gzip'));
+                    var decoded = await new Response(unzipped).text();
+
+                    // FR-004: remember for 10 days
+                    localStorage.setItem('adnity_passphrase', pwd);
+                    localStorage.setItem('adnity_expiry', String(Date.now() + 10 * 24 * 60 * 60 * 1000));
+
+                    // Offer the browser's own native "Save password?" prompt too,
+                    // on every successful unlock (manual or silent auto-unlock —
+                    // both paths call performUnlock()). Awaited, not fire-and-forget:
+                    // document.write() below tears down this document/JS realm, and
+                    // an unawaited store() promise risks being abandoned mid-flight
+                    // before the browser gets a chance to show/process the prompt.
+                    // Raced against a timeout so a stalled OS/keychain call can't
+                    // block the unlock indefinitely after the passphrase already
+                    // decrypted successfully.
+                    if (window.PasswordCredential && navigator.credentials) {
+                        try {
+                            await Promise.race([
+                                navigator.credentials.store(new PasswordCredential({ id: 'adnity-dashboard', password: pwd })),
+                                new Promise(function(resolve) { setTimeout(resolve, 3000); })
+                            ]);
+                        } catch(e) {}
+                    }
+
+                    removeAuthStyles();
+                    document.open();
+                    var currentUrl = window.location.href.split('?')[0].split('#')[0];
+                    var baseUrl = currentUrl.substring(0, currentUrl.lastIndexOf('/') + 1);
+                    var finalHtml = decoded;
+                    if (finalHtml.includes('<head>')) {
+                        finalHtml = finalHtml.replace('<head>', '<head><base href="' + baseUrl + '">');
+                    } else {
+                        finalHtml = '<base href="' + baseUrl + '">' + finalHtml;
+                    }
+                    document.write(finalHtml);
+                    document.close();
+                } catch(e) {
+                    localStorage.removeItem('adnity_passphrase');
+                    localStorage.removeItem('adnity_expiry');
+                    showBox('Incorrect passphrase');
+                    var pwdField = document.getElementById('pwd');
+                    if(pwdField) { pwdField.value = ''; pwdField.focus(); }
+                }
+            }
+
+            /**
+             * @returns {Promise<void>}
+             */
+            async function init() {
+                var stored = localStorage.getItem('adnity_passphrase');
+                var expiry = parseInt(localStorage.getItem('adnity_expiry') || '0', 10);
+                if (stored && Date.now() < expiry) {
+                    var box = document.getElementById('box');
+                    if(box) box.style.display = 'none';
+                    await performUnlock(stored);
+                    return;
+                }
+
+                localStorage.removeItem('adnity_passphrase');
+                localStorage.removeItem('adnity_expiry');
+
+                // Fallback: no valid localStorage memory (expired, cleared, or a
+                // fresh browser profile) — try a browser-saved credential before
+                // showing the manual box, mirroring the localStorage check above.
+                if (navigator.credentials && window.PasswordCredential) {
+                    try {
+                        var cred = await navigator.credentials.get({ password: true, mediation: 'silent' });
+                        if (cred && cred.password) {
+                            await performUnlock(cred.password);
+                            return;
+                        }
+                    } catch(e) {}
+                }
+
+                applyAuthStyles();
+                var box = document.getElementById('box');
+                if(box) box.style.display = 'block';
+            }
+
+            var form = document.getElementById('unlock-form');
+            var pwdField = document.getElementById('pwd');
+            if(form && pwdField) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    performUnlock(pwdField.value);
+                });
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
